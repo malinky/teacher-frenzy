@@ -5,6 +5,7 @@ import ClassroomScene from '@/Components/ClassroomScene.vue';
 import Confetti from '@/Components/Confetti.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { say } from '@/lib/speech';
+import { useDragToPlace } from '@/lib/useDragToPlace';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, ref } from 'vue';
 
@@ -23,13 +24,16 @@ const PER_PLACE = 2;
 const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 
 const items = ref([]);
-const selected = ref(null);
 const mistakes = ref(0);
 const startedAt = ref(null);
 const seconds = ref(0);
 const finished = ref(false);
-const drag = ref(null); // { id, startX, startY, dx, dy, moved }
 let clock;
+
+const { selected, listeners, tapPlace, dragStyle } = useDragToPlace({
+    onStart: () => startClock(),
+    onPlace: (id, key) => putAway(items.value.find((i) => i.id === id), key),
+});
 
 const newRound = () => {
     // A 5 x 2 grid of floor spots, jiggled so it looks messy but nothing overlaps.
@@ -73,7 +77,6 @@ const startClock = () => {
 };
 
 const putAway = (item, placeKey) => {
-    selected.value = null;
     const place = PLACES.find((p) => p.key === placeKey);
 
     if (item.place === placeKey) {
@@ -101,50 +104,14 @@ const finish = () => {
     );
 };
 
-const tapPlace = (key) => {
-    const item = items.value.find((i) => i.id === selected.value);
-    if (item) putAway(item, key);
-};
-
-// Dragging (mouse and touch). A short press without moving counts as a tap.
-const onPointerDown = (event, item) => {
-    startClock();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    drag.value = { id: item.id, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moved: false };
-};
-
-const onPointerMove = (event) => {
-    if (!drag.value) return;
-    drag.value.dx = event.clientX - drag.value.startX;
-    drag.value.dy = event.clientY - drag.value.startY;
-    if (Math.hypot(drag.value.dx, drag.value.dy) > 8) drag.value.moved = true;
-};
-
-const onPointerUp = (event, item) => {
-    const wasDrag = drag.value?.moved;
-    drag.value = null;
-
-    if (!wasDrag) {
-        selected.value = selected.value === item.id ? null : item.id;
-        return;
-    }
-
-    const target = document.elementsFromPoint(event.clientX, event.clientY).find((el) => el.dataset?.place);
-    if (target) putAway(item, target.dataset.place);
-};
-
-const itemStyle = (item) => {
-    const dragging = drag.value?.id === item.id;
-    return {
-        left: item.x + '%',
-        top: item.y + '%',
-        transform: dragging
-            ? `translate(${drag.value.dx}px, ${drag.value.dy}px) scale(1.25)`
-            : `rotate(${item.rot}deg)`,
-        zIndex: dragging ? 30 : 10,
-        transition: dragging ? 'none' : 'transform .2s',
-    };
-};
+const itemStyle = (item) => ({
+    left: item.x + '%',
+    top: item.y + '%',
+    transform: `rotate(${item.rot}deg)`,
+    zIndex: 10,
+    transition: 'transform .2s',
+    ...dragStyle(item.id),
+});
 </script>
 
 <template>
@@ -173,10 +140,7 @@ const itemStyle = (item) => {
                         item.wiggle ? 'animate-wiggle' : '',
                     ]"
                     :style="itemStyle(item)"
-                    @pointerdown="onPointerDown($event, item)"
-                    @pointermove="onPointerMove"
-                    @pointerup="onPointerUp($event, item)"
-                    @pointercancel="drag = null"
+                    v-on="listeners(item.id)"
                 >
                     {{ item.emoji }}
                 </button>

@@ -6,6 +6,7 @@ use App\Http\Controllers\MarkingGameController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PupilController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ScienceController;
 use App\Http\Controllers\SeatingController;
 use App\Http\Controllers\StarController;
 use App\Http\Controllers\TidyController;
@@ -44,6 +45,11 @@ Route::middleware('auth')->group(function () {
     Route::get('classrooms/{classroom}/tidy', [TidyController::class, 'sort'])->name('classrooms.tidy');
     Route::get('classrooms/{classroom}/whiteboard', [TidyController::class, 'whiteboard'])->name('classrooms.whiteboard');
     Route::get('classrooms/{classroom}/litter', [TidyController::class, 'litter'])->name('classrooms.litter');
+
+    Route::get('classrooms/{classroom}/science/float-sink', [ScienceController::class, 'floatSink'])->name('classrooms.science.float-sink');
+    Route::get('classrooms/{classroom}/science/colours', [ScienceController::class, 'colours'])->name('classrooms.science.colours');
+    Route::get('classrooms/{classroom}/science/plant', [ScienceController::class, 'plant'])->name('classrooms.science.plant');
+    Route::get('classrooms/{classroom}/science/animals', [ScienceController::class, 'animals'])->name('classrooms.science.animals');
 
     Route::get('classrooms/{classroom}/seating', [SeatingController::class, 'show'])->name('classrooms.seating');
     Route::put('classrooms/{classroom}/seating', [SeatingController::class, 'update'])->name('classrooms.seating.update');

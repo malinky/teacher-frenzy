@@ -36,6 +36,13 @@ const tidyGames = [
     { route: 'classrooms.litter', emoji: '🗑️', title: 'Pick Up Litter', note: 'Quick, before it vanishes!', bg: 'bg-amber-300' },
 ];
 
+const scienceGames = [
+    { route: 'classrooms.science.float-sink', emoji: '🦆', title: 'Float or Sink', note: 'Drop it in and see!', bg: 'bg-cyan-300' },
+    { route: 'classrooms.science.colours', emoji: '🧪', title: 'Colour Lab', note: 'Mix paints to make new colours', bg: 'bg-fuchsia-300' },
+    { route: 'classrooms.science.plant', emoji: '🌻', title: 'Grow a Plant', note: 'Water and sunshine', bg: 'bg-lime-300' },
+    { route: 'classrooms.science.animals', emoji: '🐧', title: 'Animal Homes', note: 'Where do they live?', bg: 'bg-orange-300' },
+];
+
 const gameName = { spelling: '✏️ Spelling', maths: '➕ Maths', tidy: '🧸 Messy classroom', litter: '🗑️ Litter' };
 </script>
 
@@ -90,6 +97,26 @@ const gameName = { spelling: '✏️ Spelling', maths: '➕ Maths', tidy: '🧸 
                 :href="route(game.route, classroom.id)"
                 class="group flex animate-rise flex-col items-center rounded-3xl bg-white p-4 text-center shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
                 :style="{ animationDelay: (i + 5) * 70 + 'ms' }"
+            >
+                <span
+                    class="flex h-24 w-24 items-center justify-center rounded-full text-6xl shadow-inner group-hover:animate-wiggle"
+                    :class="game.bg"
+                >
+                    {{ game.emoji }}
+                </span>
+                <span class="mt-3 text-2xl font-extrabold leading-tight">{{ game.title }}</span>
+                <span class="text-stone-500">{{ game.note }}</span>
+            </Link>
+        </div>
+
+        <h2 class="mb-3 mt-10 text-3xl font-extrabold">🔬 Science Lab</h2>
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <Link
+                v-for="(game, i) in scienceGames"
+                :key="game.route"
+                :href="route(game.route, classroom.id)"
+                class="group flex animate-rise flex-col items-center rounded-3xl bg-white p-4 text-center shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+                :style="{ animationDelay: (i + 9) * 70 + 'ms' }"
             >
                 <span
                     class="flex h-24 w-24 items-center justify-center rounded-full text-6xl shadow-inner group-hover:animate-wiggle"
