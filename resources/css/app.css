@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js';
+
+@theme {
+    --font-sans: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+    --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+    --color-chalkboard: #24493b;
+    --color-chalkboard-dark: #1a3a2e;
+    --color-paper: #fffbf0;
+
+    --animate-pop: pop 0.35s ease-out;
+    --animate-wiggle: wiggle 0.5s ease-in-out;
+    --animate-rise: rise 0.4s ease-out;
+    --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+}
+
+@keyframes rise {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@layer base {
+    body {
+        background-color: #fef6e4;
+        background-image:
+            radial-gradient(#f9d9a8 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+        color: #3b2f2f;
+    }
+
+    button {
+        cursor: pointer;
+    }
+}
+
+@utility lined-paper {
+    background-color: var(--color-paper);
+    background-image:
+        linear-gradient(90deg, transparent 54px, #f8a5a5 54px, #f8a5a5 56px, transparent 56px),
+        repeating-linear-gradient(180deg, transparent 0, transparent 47px, #bfdbfe 47px, #bfdbfe 48px);
+}
+
+@utility chalk {
+    background-color: var(--color-chalkboard);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 6px 6px;
+}
