@@ -7,8 +7,9 @@ defineProps({ href: String, label: { type: String, default: 'Back' } });
 <template>
     <Link
         :href="href"
-        class="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 font-bold text-stone-600 shadow ring-2 ring-stone-200 hover:bg-stone-50"
+        class="inline-flex h-16 items-center gap-2 rounded-2xl border-b-4 border-stone-300 bg-white px-5 text-2xl font-extrabold text-stone-600 shadow-md ring-2 ring-stone-200 transition hover:bg-stone-50 active:translate-y-0.5 active:border-b-2"
     >
-        ⬅️ {{ label }}
+        <span class="text-3xl">⬅️</span>
+        {{ label }}
     </Link>
 </template>

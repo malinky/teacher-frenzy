@@ -15,12 +15,12 @@ class MarkingGameController extends Controller
 {
     public function spelling(Classroom $classroom): Response
     {
-        return $this->game($classroom, 'spelling', fn () => WordBank::sheet(3));
+        return $this->game($classroom, 'spelling', fn () => WordBank::sheet(3), shuffle: true);
     }
 
     public function maths(Classroom $classroom): Response
     {
-        return $this->game($classroom, 'maths', fn () => SumBank::sheet(4));
+        return $this->game($classroom, 'maths', fn () => SumBank::sheet());
     }
 
     public function storeResult(Request $request, Classroom $classroom): RedirectResponse
@@ -38,17 +38,20 @@ class MarkingGameController extends Controller
         return back();
     }
 
-    private function game(Classroom $classroom, string $game, callable $sheet): Response
+    private function game(Classroom $classroom, string $game, callable $sheet, bool $shuffle = false): Response
     {
         Gate::authorize('manage', $classroom);
 
         return Inertia::render('Classrooms/Marking', [
             'classroom' => $classroom->only('id', 'name', 'emoji', 'colour'),
             'game' => $game,
-            'sheets' => $classroom->pupils()->get(['id', 'name'])->map(fn ($pupil) => [
-                'pupil' => $pupil,
-                'items' => $sheet(),
-            ]),
+            'sheets' => $classroom->pupils()->get(['id', 'name'])
+                ->when($shuffle, fn ($pupils) => $pupils->shuffle())
+                ->map(fn ($pupil) => [
+                    'pupil' => $pupil,
+                    'items' => $sheet(),
+                ])
+                ->values(),
         ]);
     }
 }

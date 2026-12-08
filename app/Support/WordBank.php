@@ -17,7 +17,19 @@ class WordBank
         'book' => '📖', 'key' => '🔑', 'pen' => '🖊️', 'box' => '📦', 'sock' => '🧦',
         'boat' => '⛵', 'drum' => '🥁', 'bell' => '🔔', 'milk' => '🥛', 'corn' => '🌽',
         'pear' => '🍐', 'pie' => '🥧', 'ring' => '💍', 'door' => '🚪', 'rose' => '🌹',
-        'web' => '🕸️', 'leaf' => '🍃', 'shoe' => '👟',
+        'web' => '🕸️', 'leaf' => '🍃', 'shoe' => '👟', 'cap' => '🧢', 'bag' => '👜',
+        'map' => '🗺️', 'pan' => '🍳', 'rat' => '🐀', 'bug' => '🐛', 'gem' => '💎',
+        'hut' => '🛖', 'jet' => '🛩️', 'log' => '🪵', 'net' => '🥅', 'nut' => '🥜',
+        'pot' => '🪴', 'saw' => '🪚', 'ten' => '🔟', 'tub' => '🛁', 'axe' => '🪓',
+        'ear' => '👂', 'eye' => '👁️', 'leg' => '🦵', 'bow' => '🎀', 'jar' => '🫙',
+        'tie' => '👔', 'hand' => '✋', 'nose' => '👃', 'foot' => '🦶', 'bike' => '🚲',
+        'bird' => '🐦', 'coat' => '🧥', 'deer' => '🦌', 'fire' => '🔥', 'flag' => '🚩',
+        'goat' => '🐐', 'gift' => '🎁', 'home' => '🏠', 'nest' => '🪺', 'rain' => '🌧️',
+        'rock' => '🪨', 'seal' => '🦭', 'ship' => '🚢', 'snow' => '❄️', 'sofa' => '🛋️',
+        'soup' => '🍲', 'swan' => '🦢', 'taxi' => '🚕', 'tent' => '⛺', 'worm' => '🪱',
+        'wolf' => '🐺', 'kiwi' => '🥝', 'bean' => '🫘', 'rice' => '🍚', 'taco' => '🌮',
+        'bone' => '🦴', 'boot' => '🥾', 'dice' => '🎲', 'king' => '🤴', 'lock' => '🔒',
+        'rope' => '🪢', 'wave' => '🌊', 'lips' => '👄', 'cone' => '🍦',
     ];
 
     private const VOWELS = ['a', 'e', 'i', 'o', 'u'];

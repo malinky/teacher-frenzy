@@ -4,6 +4,7 @@ use App\Models\Attendance;
 use App\Models\Classroom;
 use App\Models\Pupil;
 use App\Models\Star;
+use App\Support\SumBank;
 use App\Support\WordBank;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -47,7 +48,7 @@ it('gives each pupil a spelling sheet of three pictured words', function () {
 
 it('gives each pupil a maths sheet', function () {
     $this->get(route('classrooms.maths', $this->classroom))
-        ->assertInertia(fn (Assert $page) => $page->where('game', 'maths')->has('sheets.0.items', 4));
+        ->assertInertia(fn (Assert $page) => $page->where('game', 'maths')->has('sheets.0.items', 3));
 });
 
 it('saves a marking result', function () {
@@ -95,6 +96,15 @@ it('saves the seating plan', function () {
         ['id' => $a->id, 'seat' => 1],
         ['id' => $b->id, 'seat' => 1],
     ]])->assertSessionHasErrors();
+});
+
+it('keeps the maths small: every answer is 5 or less', function () {
+    foreach (range(1, 50) as $i) {
+        foreach (SumBank::sheet() as $sum) {
+            preg_match('/= (\d+)$/', $sum['correct'], $m);
+            expect((int) $m[1])->toBeLessThanOrEqual(5);
+        }
+    }
 });
 
 it('never misspells a word into itself', function () {
