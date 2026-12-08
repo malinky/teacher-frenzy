@@ -32,6 +32,11 @@ class Classroom extends Model
         return $this->hasMany(Attendance::class);
     }
 
+    public function jobs(): HasMany
+    {
+        return $this->hasMany(ClassroomJob::class)->orderBy('id');
+    }
+
     public function gameResults(): HasMany
     {
         return $this->hasMany(GameResult::class);

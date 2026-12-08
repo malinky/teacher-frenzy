@@ -28,8 +28,8 @@ class MarkingGameController extends Controller
         Gate::authorize('manage', $classroom);
 
         $data = $request->validate([
-            'game' => ['required', 'in:spelling,maths'],
-            'total' => ['required', 'integer', 'min:1', 'max:1000'],
+            'game' => ['required', 'in:spelling,maths,tidy,litter'],
+            'total' => ['required', 'integer', 'min:1', 'max:10000'],
             'score' => ['required', 'integer', 'min:0', 'lte:total'],
         ]);
 
