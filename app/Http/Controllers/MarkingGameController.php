@@ -15,7 +15,7 @@ class MarkingGameController extends Controller
 {
     public function spelling(Classroom $classroom): Response
     {
-        return $this->game($classroom, 'spelling', fn () => WordBank::sheet(3), shuffle: true);
+        return $this->game($classroom, 'spelling', fn () => WordBank::sheet(3));
     }
 
     public function maths(Classroom $classroom): Response
@@ -38,7 +38,7 @@ class MarkingGameController extends Controller
         return back();
     }
 
-    private function game(Classroom $classroom, string $game, callable $sheet, bool $shuffle = false): Response
+    private function game(Classroom $classroom, string $game, callable $sheet): Response
     {
         Gate::authorize('manage', $classroom);
 
@@ -46,7 +46,7 @@ class MarkingGameController extends Controller
             'classroom' => $classroom->only('id', 'name', 'emoji', 'colour'),
             'game' => $game,
             'sheets' => $classroom->pupils()->get(['id', 'name'])
-                ->when($shuffle, fn ($pupils) => $pupils->shuffle())
+                ->shuffle()
                 ->map(fn ($pupil) => [
                     'pupil' => $pupil,
                     'items' => $sheet(),
