@@ -3,6 +3,7 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import FlashToast from '@/Components/FlashToast.vue';
+import VoicePicker from '@/Components/VoicePicker.vue';
 import { soundOn } from '@/lib/speech';
 import { Link } from '@inertiajs/vue3';
 </script>
@@ -31,6 +32,8 @@ import { Link } from '@inertiajs/vue3';
                     >
                         {{ soundOn ? '🔊' : '🔇' }}
                     </button>
+
+                    <VoicePicker v-if="soundOn" />
 
                     <Dropdown align="right" width="48">
                         <template #trigger>
