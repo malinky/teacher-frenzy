@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 test('login screen can be rendered', function () {
     $response = $this->get('/login');
@@ -38,4 +39,23 @@ test('users can logout', function () {
 
     $this->assertGuest();
     $response->assertRedirect('/');
+});
+
+test('registration is turned off', function () {
+    $this->get('/register')->assertNotFound();
+    $this->post('/register', [
+        'name' => 'Someone',
+        'email' => 'someone@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ])->assertNotFound();
+});
+
+test('login always sets a long-lasting remember cookie', function () {
+    $user = User::factory()->create();
+
+    $response = $this->post('/login', ['email' => $user->email, 'password' => 'password']);
+
+    $response->assertCookie(Auth::guard()->getRecallerName());
+    expect($user->fresh()->remember_token)->not->toBeNull();
 });
